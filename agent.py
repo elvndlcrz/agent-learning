@@ -1,8 +1,7 @@
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from datetime import datetime
-from zoneinfo import ZoneInfo 
+from tools import get_current_time
 
 load_dotenv()
 client = genai.Client()
@@ -13,9 +12,6 @@ Only state facts that come from tool results or that you are certain of.
 If your tools cannot answer a question, say so clearly instead of estimating.
 If a tool returns an error, explain the problem to the user in plain words and suggest what they can do."""
 
-def get_current_time(timezone: str) -> str:
-    now = datetime.now(ZoneInfo(timezone))
-    return now.strftime("%Y-%m-%d %I:%M %p")
 
 get_time_tool = types.FunctionDeclaration(
     name="get_current_time",
